@@ -56,19 +56,27 @@ if(uri_string()!=""){
 
       <li class="nav-heading">Akun</li>
 
-      <li class="nav-item">
-        <?php if (session()->get('isLoggedIn')) : ?>
+      <?php if (session()->get('isLoggedIn')) : ?>
+        <li class="nav-item">
+          <a class="nav-link collapsed" href="<?= base_url('profile') ?>">
+            <i class="bi bi-person"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+        <li class="nav-item">
           <a class="nav-link collapsed" href="<?= base_url('logout') ?>">
             <i class="bi bi-box-arrow-right"></i>
             <span>Logout</span>
           </a>
-        <?php else : ?>
+        </li>
+      <?php else : ?>
+        <li class="nav-item">
           <a class="nav-link collapsed" href="<?= base_url('login') ?>">
             <i class="bi bi-box-arrow-in-right"></i>
             <span>Login</span>
           </a>
-        <?php endif; ?>
-      </li>
+        </li>
+      <?php endif; ?>
 
     </ul>
   </aside>

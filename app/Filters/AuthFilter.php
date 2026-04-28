@@ -1,23 +1,59 @@
 <?php
 
-namespace App\Filters;
+namespace App\Controllers;
 
-use CodeIgniter\Filters\FilterInterface;
-use CodeIgniter\HTTP\RequestInterface;
+use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 
-class AuthFilter implements FilterInterface
+class AuthController extends BaseController
 {
-    public function before(RequestInterface $request, $arguments = null)
+    function __construct()
     {
-        // Jika belum ada session 'isLoggedIn', lempar ke halaman login
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to(base_url('login'));
+        helper('form');
+    }
+
+    public function login()
+    {
+        if ($this->request->getPost()) {
+            $username = $this->request->getVar('username');
+            $password = $this->request->getVar('password');
+
+            // Data user sudah ditambah email
+            $dataUser = [
+                'username' => 'april', 
+                'password' => '202cb962ac59075b964b07152d234b70', // passw 123
+                'role'     => 'admin',
+                'email'    => 'april@dsn.dinus.ac.id'
+            ]; 
+
+            if ($username == $dataUser['username']) {
+                if (md5($password) == $dataUser['password']) {
+                    // Session sudah ditambah email dan login_at
+                    session()->set([
+                        'username'   => $dataUser['username'],
+                        'role'       => $dataUser['role'],
+                        'email'      => $dataUser['email'],
+                        'login_at'   => date('Y-m-d H:i:s'), // Mencatat waktu login saat ini
+                        'isLoggedIn' => TRUE
+                    ]);
+
+                    return redirect()->to(base_url('/'));
+                } else {
+                    session()->setFlashdata('failed', 'Username & Password Salah');
+                    return redirect()->back();
+                }
+            } else {
+                session()->setFlashdata('failed', 'Username Tidak Ditemukan');
+                return redirect()->back();
+            }
+        } else {
+            return view('v_login');
         }
     }
 
-    public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
+    public function logout()
     {
-        // Tidak perlu diisi
+        session()->destroy();
+        return redirect()->to(base_url('login'));
     }
 }

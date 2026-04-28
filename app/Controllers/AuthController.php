@@ -3,7 +3,6 @@
 namespace App\Controllers;
 
 use App\Controllers\BaseController;
-use CodeIgniter\HTTP\ResponseInterface;
 
 class AuthController extends BaseController
 {
@@ -18,13 +17,19 @@ class AuthController extends BaseController
             $username = $this->request->getVar('username');
             $password = $this->request->getVar('password');
 
-            $dataUser = ['username' => 'april', 'password' => '202cb962ac59075b964b07152d234b70', 'role' => 'admin']; // passw 123
+            $dataUser = [
+                'username' => 'april', 
+                'password' => '202cb962ac59075b964b07152d234b70', 
+                'role' => 'admin'
+            ]; 
 
             if ($username == $dataUser['username']) {
                 if (md5($password) == $dataUser['password']) {
                     session()->set([
-                        'username' => $dataUser['username'],
-                        'role' => $dataUser['role'],
+                        'username'   => $dataUser['username'],
+                        'role'       => $dataUser['role'],
+                        'email'      => 'rdannyoka@mshd.ac.id',
+                        'login_at'   => '2026-04-16 12:14:07', 
                         'isLoggedIn' => TRUE
                     ]);
 
@@ -47,4 +52,4 @@ class AuthController extends BaseController
         session()->destroy();
         return redirect()->to(base_url('login'));
     }
-} // <--- Kurung penutup kelas diletakkan DI SINI (di akhir file)
+}
