@@ -45,6 +45,6 @@ class AuthController extends BaseController
     public function logout()
     {
         session()->destroy();
-        return view('components/v_login');
+        return redirect()->to(base_url('login'));
     }
 } // <--- Kurung penutup kelas diletakkan DI SINI (di akhir file)
