@@ -55,10 +55,10 @@ class Filters extends BaseFilters
     public array $required = [
         'before' => [
             'forcehttps', // Force Global Secure Requests
-            'pagecache',  // Web Page Caching
+            // 'pagecache',  <-- MATIKAN INI (kasih tanda // di depannya)
         ],
         'after' => [
-            'pagecache',   // Web Page Caching
+            // 'pagecache',   <-- MATIKAN INI JUGA (kasih tanda // di depannya)
             'performance', // Performance Metrics
             'toolbar',     // Debug Toolbar
         ],
