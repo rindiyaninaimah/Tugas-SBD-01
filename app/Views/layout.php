@@ -42,7 +42,7 @@ if(uri_string()!=""){
 
       <li class="nav-item">
         <a class="nav-link collapsed" href="<?= base_url('produk') ?>">
-          <i class="bi bi-receipt"></i>
+          <i class="bi bi-grid"></i>
           <span>Produk</span>
         </a>
       </li>

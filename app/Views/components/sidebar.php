@@ -17,11 +17,11 @@
     </li>
 
     <li class="nav-item">
-      <a class="nav-link collapsed" href="<?= base_url('produk') ?>">
-        <i class="bi bi-box-seam"></i>
-        <span>Produk</span>
-      </a>
-    </li>
+    <a class="nav-link collapsed" href="<?= base_url('index.php/produk') ?>">
+      <i class="bi bi-grid"></i>
+      <span>Produk</span>
+    </a>
+  </li>
 
     <li class="nav-item">
       <a class="nav-link collapsed" href="<?= base_url('profile') ?>">

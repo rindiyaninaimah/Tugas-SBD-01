@@ -25,11 +25,11 @@ class Filters extends BaseFilters
      * or [filter_name => [classname1, classname2, ...]]
      */
     public array $aliases = [
-        'csrf'          => CSRF::class,
-        'toolbar'       => DebugToolbar::class,
-        'honeypot'      => Honeypot::class,
-        'invalidchars'  => InvalidChars::class,
-        'secureheaders' => SecureHeaders::class,
+    'csrf'          => \CodeIgniter\Filters\CSRF::class,
+    'toolbar'       => \CodeIgniter\Filters\DebugToolbar::class,
+    'honeypot'      => \CodeIgniter\Filters\Honeypot::class,
+    'invalidchars'  => \CodeIgniter\Filters\InvalidChars::class,
+    'secureheaders' => \CodeIgniter\Filters\SecureHeaders::class,
         'cors'          => Cors::class,
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
@@ -52,15 +52,13 @@ class Filters extends BaseFilters
      *
      * @var array{before: list<string>, after: list<string>}
      */
-    public array $required = [
+   public array $required = [
         'before' => [
-            'forcehttps', // Force Global Secure Requests
-            // 'pagecache',  <-- MATIKAN INI (kasih tanda // di depannya)
+            // 'forcehttps', // <-- MATIKAN INI (Kasih tanda // di depannya)
         ],
         'after' => [
-            // 'pagecache',   <-- MATIKAN INI JUGA (kasih tanda // di depannya)
-            'performance', // Performance Metrics
-            'toolbar',     // Debug Toolbar
+            'performance', 
+            'toolbar',     
         ],
     ];
 
