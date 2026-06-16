@@ -1,0 +1,7 @@
+### Cari destination Semarang
+send request 
+GET https://rajaongkir.komerce.id/api/v1/destination/domestic-destination?search=semarang&limit=50
+Accept: application/json
+key: iZ4GajZZacc19dad8f33ce175fdvwvld
+
+origin=64999&destination=64942&weight=1000&courier=jne

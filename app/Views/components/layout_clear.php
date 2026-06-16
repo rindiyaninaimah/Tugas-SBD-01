@@ -1,58 +1,25 @@
-<aside id="sidebar" class="sidebar">
+<!DOCTYPE html>
+<html lang="en">
 
-  <ul class="sidebar-nav" id="sidebar-nav">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <li class="nav-item">
-      <a class="nav-link" href="<?= base_url('/') ?>">
-        <i class="bi bi-grid"></i>
-        <span>Rumah</span>
-      </a>
-    </li>
+  <title>Login - Toko Laptop</title>
 
-    <li class="nav-item">
-      <a class="nav-link collapsed" href="<?= base_url('produk') ?>">
-        <i class="bi bi-box-seam"></i>
-        <span>Produk</span>
-      </a>
-    </li>
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link href="<?= base_url('NiceAdmin/assets/vendor/bootstrap/css/bootstrap.min.css') ?>" rel="stylesheet">
+  <link href="<?= base_url('NiceAdmin/assets/vendor/bootstrap-icons/bootstrap-icons.css') ?>" rel="stylesheet">
+  <link href="<?= base_url('NiceAdmin/assets/css/style.css') ?>" rel="stylesheet">
+</head>
 
-    <li class="nav-item">
-      <a class="nav-link collapsed" href="<?= base_url('keranjang') ?>">
-        <i class="bi bi-cart"></i>
-        <span>Keranjang</span>
-      </a>
-    </li>
+<body>
 
-    <li class="nav-heading">Akun</li>
+  <?= $this->renderSection('content'); ?>
 
-    <li class="nav-item">
-      <a class="nav-link collapsed" href="<?= base_url('login') ?>">
-        <i class="bi bi-box-arrow-in-right"></i>
-        <span>Login</span>
-      </a>
-    </li>
+  <script src="<?= base_url('NiceAdmin/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') ?>"></script>
+  <script src="<?= base_url('NiceAdmin/assets/js/main.js') ?>"></script>
 
-    <li class="nav-item">
-      <a class="nav-link collapsed" href="<?= base_url('profile') ?>">
-        <i class="bi bi-person"></i>
-        <span>Profil</span>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a class="nav-link collapsed" href="<?= base_url('faq') ?>">
-        <i class="bi bi-question-circle"></i>
-        <span>Pertanyaan yang Sering Diajukan (FAQ)</span>
-      </a>
-    </li>
-
-    <li class="nav-item">
-      <a class="nav-link collapsed" href="<?= base_url('contact') ?>">
-        <i class="bi bi-envelope"></i>
-        <span>Kontak</span>
-      </a>
-    </li>
-
-  </ul>
-
-</aside>
+</body>
+</html>

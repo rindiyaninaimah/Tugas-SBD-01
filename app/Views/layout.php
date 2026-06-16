@@ -12,6 +12,12 @@ if(uri_string()!=""){
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title>- Toko - <?php echo $hlm ?></title>
+  <!-- jQuery -->
+<script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+
+<!-- Select2 -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
   
   <link href="<?= base_url()?>NiceAdmin/assets/img/favicon.png" rel="icon">
   <link href="https://fonts.gstatic.com" rel="preconnect">

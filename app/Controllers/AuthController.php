@@ -4,42 +4,45 @@ namespace App\Controllers;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
-
 use App\Models\UserModel; 
 
 class AuthController extends BaseController
 {
     protected $userModel;
 
-    function __construct()
+    public function __construct()
     {
-        helper('form');
+        helper(['form', 'url']);
         $this->userModel = new UserModel();
     }
 
     public function login()
     {
-        if ($this->request->getPost()) {
+        // Jika user sudah login, langsung lempar ke dashboard, gausah ke halaman login lagi
+        if (session()->get('isLoggedIn')) {
+            return redirect()->to(base_url('/'));
+        }
+
+        // Cek jika form disubmit (POST)
+        if ($this->request->is('post') || $this->request->getPost()) {
             
             // 1. Tentukan Rules Sesuai Perintah Modul
             $rules = [
                 'username' => 'required|min_length[6]',
-                'password' => 'required|min_length[7]|numeric',
+                'password' => 'required|min_length[7]',
             ];
 
-            // 2. Jalankan Pengecekan Fungsi validate() Sesuai Logika Modul
+            // 2. Jalankan Pengecekan Fungsi validate()
             if ($this->validate($rules)) {
                 
-                // JIKA TRUE: Ambil data inputan dari form
                 $username = $this->request->getVar('username');
                 $password = $this->request->getVar('password');
 
-                // Cari data user di database berdasarkan username yang diinput
+                // Cari data user di database
                 $dataUser = $this->userModel->where(['username' => $username])->first();
 
                 if ($dataUser) {
-                    // Cek kesesuaian password (pastikan di database datanya di-hash atau disesuaikan)
-                    // Jika di database kamu menggunakan MD5, ganti password_verify ini menjadi: if (md5($password) === $dataUser['password'])
+                    // Cek kesesuaian password (menggunakan password_verify)
                     if (password_verify($password, $dataUser['password'])) {
                         
                         session()->set([
@@ -51,22 +54,22 @@ class AuthController extends BaseController
                         return redirect()->to(base_url('/'));
                     } else {
                         session()->setFlashdata('failed', 'Username & Password Salah');
-                        return redirect()->back();
+                        return redirect()->to(base_url('login'));
                     }
                 } else {
                     session()->setFlashdata('failed', 'Username Tidak Ditemukan');
-                    return redirect()->back();
+                    return redirect()->to(base_url('login'));
                 }
                 
             } else {
-                // JIKA FALSE: Tampilkan semua list pesan error bawaan sistem pada flashdata
+                // JIKA VALIDASI GAGAL (Karakter kurang, dll)
                 session()->setFlashdata('failed', $this->validator->listErrors());
-                return redirect()->back();
+                return redirect()->to(base_url('login'));
             }
-
-        } else {
-            return view('v_login');
         }
+
+        // JIKA HANYA DIAKSES BIASA (GET), LANGSUNG TAMPILKAN VIEW LOGIN
+        return view('v_login');
     }
 
     public function logout()

@@ -1,56 +1,41 @@
 <?php
 
-namespace App\Database\Migrations;
+namespace App\Database\Seeds;
 
-use CodeIgniter\Database\Migration;
+use CodeIgniter\Database\Seeder;
 
-class Product extends Migration
+class ProductSeeder extends Seeder
 {
-    public function up()
+    public function run()
     {
-        $this->forge->addField([
-            'id' => [
-                'type' => 'INT',
-                'constraint' => 11,
-                'unsigned' => TRUE,
-                'auto_increment' => TRUE
+        // data disesuaikan dengan kolom migrasi dosenmu (pakai 'nama')
+        $data = [
+            [
+                'nama'       => 'ASUS TUF A15 FA506NF',
+                'harga'      => 10899000,
+                'jumlah'     => 5,
+                'foto'       => 'asus_tuf_a15.jpg',
+                'created_at' => date("Y-m-d H:i:s"),
             ],
-            'nama' => [
-                'type' => 'VARCHAR',
-                'constraint' => 255,
-                'null' => FALSE,
+            [
+                'nama'       => 'Asus Vivobook 14 A1404ZA',
+                'harga'      => 6899000,
+                'jumlah'     => 7,
+                'foto'       => 'asus_vivobook_14.jpg',
+                'created_at' => date("Y-m-d H:i:s"),
             ],
-            'harga' => [
-                'type' => 'DOUBLE',
-                'null' => FALSE,
-            ],
-            'jumlah' => [
-                'type' => 'INT',
-                'constraint' => 5,
-                'null' => FALSE,
-            ],
-            'foto' => [
-                'type' => 'VARCHAR',
-                'constraint' => 255,
-            ],
-            'created_at' => [
-                'type' => 'datetime',
-                'null' => TRUE
-            ],
-            'updated_at' => [
-                'type' => 'datetime',
-                'null' => TRUE
+            [
+                'nama'       => 'Lenovo IdeaPad Slim 3-14IAU7',
+                'harga'      => 6299000,
+                'jumlah'     => 5,
+                'foto'       => 'lenovo_idepad_slim_3.jpg',
+                'created_at' => date("Y-m-d H:i:s"),
             ]
-        ]);
+        ];
 
-        $this->forge->addKey('id', TRUE);
-        $this->forge->createTable('product');
-    }
-
-    //--------------------------------------------------------------------
-
-    public function down()
-    {
-        $this->forge->dropTable('product');
+        foreach ($data as $item) {
+            // insert semua data ke tabel product
+            $this->db->table('product')->insert($item);
+        }
     }
 }
