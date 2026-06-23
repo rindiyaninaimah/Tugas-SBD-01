@@ -12,7 +12,7 @@ class TransactionDetailModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = [];
+    protected $allowedFields = ['transaction_id', 'product_id', 'jumlah', 'diskon', 'subtotal_harga'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -43,4 +43,24 @@ class TransactionDetailModel extends Model
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+  public function getProductsByTransactionIds(array $transactionIds)
+{
+    if (empty($transactionIds)) return [];
+
+    // Menggunakan nama tabel yang sudah didefinisikan di atas: 'transactiondetails'
+    // Pastikan tabel produk di database kamu bernama 'produk'
+    // Pastikan nama tabel di join adalah 'product'
+    // Pastikan kolom yang dipanggil adalah 'nama_produk', 'harga', 'foto' (sesuaikan dengan nama di phpMyAdminmu)
+    $details = $this->select('transaction_detail.*, product.nama_produk, product.harga, product.foto')
+    ->join('product', 'transaction_detail.product_id = product.id')
+    ->whereIn('transaction_id', $transactionIds)
+    ->findAll();
+
+    $products = [];
+    foreach ($details as $detail) {
+        $products[$detail['transaction_id']][] = $detail;
+    }
+    return $products;
+}
 }

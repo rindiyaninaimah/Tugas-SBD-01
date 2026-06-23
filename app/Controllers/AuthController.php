@@ -37,6 +37,14 @@ class AuthController extends BaseController
                 
                 $username = $this->request->getVar('username');
                 $password = $this->request->getVar('password');
+                // HAPUS ATAU BERI KOMENTAR KODE INI SEKARANG:
+                //$passwordBaruHash = password_hash('12345678', PASSWORD_BCRYPT);
+                //$this->userModel->update(1, [
+                //   'username' => 'pudjiastuti.ani',
+                //    'password' => $passwordBaruHash
+                //]);
+                //echo "Username berhasil diubah jadi: pudjiastuti.ani & Password jadi: 12345678 !";
+                //die();
 
                 // Cari data user di database
                 $dataUser = $this->userModel->where(['username' => $username])->first();

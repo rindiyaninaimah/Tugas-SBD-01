@@ -17,7 +17,8 @@ class ProdukController extends BaseController
 
     public function index()
     {
-        return view('produk/index', [
+        // Diubah ke 'v_home' agar halaman utama mengarah ke file view home barumu
+        return view('v_home', [
             'products' => $this->productModel->findAll()
         ]);
     }
@@ -41,8 +42,7 @@ class ProdukController extends BaseController
 
         $this->productModel->insert($dataForm);
 
-        // --- INI BARIS YANG TADI HILANG BIAR GAK UPS ---
-        return redirect()->to(base_url('produk'))->with('success', 'Data Berhasil Ditambah');
+        return redirect()->to(base_url('/'))->with('success', 'Data Berhasil Ditambah');
     }
 
     public function edit($id)
@@ -72,7 +72,7 @@ class ProdukController extends BaseController
 
         $this->productModel->update($id, $dataForm);
 
-        return redirect()->to(base_url('produk'))->with('success', 'Data Berhasil Diubah');
+        return redirect()->to(base_url('/'))->with('success', 'Data Berhasil Diubah');
     }
 
     public function delete($id)
@@ -80,7 +80,26 @@ class ProdukController extends BaseController
         $dataProduk = $this->productModel->find($id);
         $this->productModel->delete($id);
 
-        // Diperbaiki redirect dan pesannya biar pas dihapus gak tulisan ditambah
-        return redirect()->to(base_url('produk'))->with('success', 'Data Berhasil Dihapus');
-    } 
-}
+        return redirect()->to(base_url('/'))->with('success', 'Data Berhasil Dihapus');
+    }
+
+    // ==========================================
+    // KODE TAMBAHAN UNTUK SIDEBAR DI TARUH DI SINI:
+    // ==========================================
+
+    public function profile()
+    {
+        return view('v_profile'); // Mengarah ke file v_profile.php di app/Views/
+    }
+
+    public function faq()
+    {
+        return view('v_faq'); // Mengarah ke file v_faq.php di app/Views/
+    }
+
+    public function contact()
+    {
+        return view('v_contact'); // Mengarah ke file v_contact.php di app/Views/
+    }
+    
+} // <--- Tanda kurung kurawal penutup class ini JANGAN SAMPAI HILANG

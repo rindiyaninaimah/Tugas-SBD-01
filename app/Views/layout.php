@@ -60,6 +60,13 @@ if(uri_string()!=""){
         </a>
       </li>
 
+      <li class="nav-item">
+  <a class="nav-link collapsed" href="<?= base_url('history') ?>">
+    <i class="bi bi-clock-history"></i>
+    <span>History</span>
+  </a>
+</li>
+
       <li class="nav-heading">Akun</li>
 
       <?php if (session()->get('isLoggedIn')) : ?>
