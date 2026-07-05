@@ -11,8 +11,9 @@ class RajaOngkirService
     public function __construct()
     {
         $this->client = Services::curlrequest([
-            'timeout' => 10,
+            'timeout'     => 10,
             'http_errors' => false,
+            'verify'      => false, // <-- TAMBAHKAN BARIS INI UNTUK MENONAKTIFKAN VERIFIKASI SSL DI LOCALHOST
         ]);
 
         $this->apiKey = env('RAJAONGKIR_API_KEY');

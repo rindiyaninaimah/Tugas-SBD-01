@@ -4,102 +4,115 @@ namespace App\Controllers;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
+
 use App\Models\ProductModel;
+use Dompdf\Dompdf;
 
 class ProdukController extends BaseController
 {
     protected $productModel; 
 
-    public function __construct()
+    function __construct()
     {
         $this->productModel = new ProductModel();
+        helper('form');
     }
 
     public function index()
     {
-        // Diubah ke 'v_home' agar halaman utama mengarah ke file view home barumu
-        return view('v_home', [
+        return view('produk/index', [
             'products' => $this->productModel->findAll()
         ]);
     }
 
     public function create()
     {
-        $dataFoto = $this->request->getFile('foto');
+    $dataFoto = $this->request->getFile('foto');
 
-        $dataForm = [
-            'nama'   => $this->request->getPost('nama'),
-            'harga'  => $this->request->getPost('harga'),
-            'jumlah' => $this->request->getPost('jumlah') 
-        ];
+    $dataForm = [
+        'nama' => $this->request->getPost('nama'),
+        'harga' => $this->request->getPost('harga'),
+        'jumlah' => $this->request->getPost('jumlah') 
+    ];
 
-        if ($dataFoto->isValid()) {
-            $fileName = $dataFoto->getRandomName(); 
-            $dataFoto->move('img/', $fileName);
-            
-            $dataForm['foto'] = $fileName;
-        }
+    if ($dataFoto->isValid()) {
+        $fileName = $dataFoto->getRandomName(); 
+        $dataFoto->move('img/', $fileName);
+        
+        $dataForm['foto'] = $fileName;
+    }
 
-        $this->productModel->insert($dataForm);
+    $this->productModel->insert($dataForm);
 
-        return redirect()->to(base_url('/'))->with('success', 'Data Berhasil Ditambah');
+    return redirect('produk')->with('success', 'Data Berhasil Ditambah');
     }
 
     public function edit($id)
     {
-        $dataProduk = $this->productModel->find($id);
+    $dataProduk = $this->productModel->find($id);
 
-        $dataForm = [
-            'nama'   => $this->request->getPost('nama'),
-            'harga'  => $this->request->getPost('harga'),
-            'jumlah' => $this->request->getPost('jumlah') 
-        ];
+    $dataForm = [
+        'nama' => $this->request->getPost('nama'),
+        'harga' => $this->request->getPost('harga'),
+        'jumlah' => $this->request->getPost('jumlah') 
+    ];
 
-        if ($this->request->getPost('check') == 1) {
-            if ($dataProduk['foto'] != '' and file_exists("img/" . $dataProduk['foto'] . "")) {
-                unlink("img/" . $dataProduk['foto']);
-            }
-
-            $dataFoto = $this->request->getFile('foto');
-
-            if ($dataFoto->isValid()) {
-                $fileName = $dataFoto->getRandomName();
-                $dataFoto->move('img/', $fileName);
-                
-                $dataForm['foto'] = $fileName;
-            }
+    if ($this->request->getPost('check') == 1) {
+        if ($dataProduk['foto'] != '' and file_exists("img/" . $dataProduk['foto'] . "")) {
+            unlink("img/" . $dataProduk['foto']);
         }
+
+        $dataFoto = $this->request->getFile('foto');
+
+        if ($dataFoto->isValid()) {
+            $fileName = $dataFoto->getRandomName();
+            $dataFoto->move('img/', $fileName);
+            
+            $dataForm['foto'] = $fileName;
+        }
+    }
 
         $this->productModel->update($id, $dataForm);
 
-        return redirect()->to(base_url('/'))->with('success', 'Data Berhasil Diubah');
+        return redirect('produk')->with('success', 'Data Berhasil Diubah');
     }
 
     public function delete($id)
     {
-        $dataProduk = $this->productModel->find($id);
-        $this->productModel->delete($id);
+    $dataProduk = $this->productModel->find($id);
+    $this->productModel->delete($id);
 
-        return redirect()->to(base_url('/'))->with('success', 'Data Berhasil Dihapus');
+    return redirect('produk')->with('success', 'Data Berhasil Dihapus');
     }
 
-    // ==========================================
-    // KODE TAMBAHAN UNTUK SIDEBAR DI TARUH DI SINI:
-    // ==========================================
-
-    public function profile()
+    public function download()
     {
-        return view('v_profile'); // Mengarah ke file v_profile.php di app/Views/
-    }
+        // Ambil data produk dari database
+        $products = $this->productModel->findAll();
 
-    public function faq()
-    {
-        return view('v_faq'); // Mengarah ke file v_faq.php di app/Views/
-    }
+        // Render view menjadi HTML
+        $html = view('produk/download_pdf', [
+            'products' => $products
+        ]);
 
-    public function contact()
-    {
-        return view('v_contact'); // Mengarah ke file v_contact.php di app/Views/
+        // Nama file PDF
+        $filename = date('Y-m-d-H-i-s') . '-produk.pdf';
+
+        // Inisialisasi Dompdf
+        $dompdf = new Dompdf();
+
+        // Load HTML ke Dompdf
+        $dompdf->loadHtml($html);
+
+        // Setting ukuran kertas dan orientasi
+        $dompdf->setPaper('A4', 'portrait');
+
+        // Generate PDF
+        $dompdf->render();
+
+        // Download / tampilkan PDF
+        $dompdf->stream($filename, [
+            'Attachment' => true
+        ]);
     }
-    
-} // <--- Tanda kurung kurawal penutup class ini JANGAN SAMPAI HILANG
+}

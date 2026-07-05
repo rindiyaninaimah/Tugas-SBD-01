@@ -72,8 +72,7 @@ History Transaksi Pembelian <strong><?= $username ?></strong>
                                     </div>
                                 <?php endif; ?>
 
-                                // Cari bagian ini dan ganti menjadi nama_produk
-                                <strong><?= $item2['nama_produk'] ?></strong>  
+                                <strong><?= $item2['nama'] ?></strong>
                                 <?= number_to_currency($item2['harga'], 'IDR') ?>
                                 <br>
                                 <?= "(" . $item2['jumlah'] . " pcs)" ?><br>

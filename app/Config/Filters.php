@@ -25,19 +25,17 @@ class Filters extends BaseFilters
      * or [filter_name => [classname1, classname2, ...]]
      */
     public array $aliases = [
-    'csrf'          => \CodeIgniter\Filters\CSRF::class,
-    'toolbar'       => \CodeIgniter\Filters\DebugToolbar::class,
-    'honeypot'      => \CodeIgniter\Filters\Honeypot::class,
-    'invalidchars'  => \CodeIgniter\Filters\InvalidChars::class,
-    'secureheaders' => \CodeIgniter\Filters\SecureHeaders::class,
+        'csrf'          => \CodeIgniter\Filters\CSRF::class,
+        'toolbar'       => \CodeIgniter\Filters\DebugToolbar::class,
+        'honeypot'      => \CodeIgniter\Filters\Honeypot::class,
+        'invalidchars'  => \CodeIgniter\Filters\InvalidChars::class,
+        'secureheaders' => \CodeIgniter\Filters\SecureHeaders::class,
         'cors'          => Cors::class,
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
-        
-        // Tambahkan baris ini di sini:
-        'auth'     => \App\Filters\AuthFilter::class, // TAMBAHKAN INI
-    ];
+        'auth' => \App\Filters\AuthFilter::class,    
+        ];
 
     /**
      * List of special required filters.
@@ -52,13 +50,15 @@ class Filters extends BaseFilters
      *
      * @var array{before: list<string>, after: list<string>}
      */
-   public array $required = [
+    public array $required = [
         'before' => [
-            // 'forcehttps', // <-- MATIKAN INI (Kasih tanda // di depannya)
+            'forcehttps', // Force Global Secure Requests
+            'pagecache',  // Web Page Caching
         ],
         'after' => [
-            'performance', 
-            'toolbar',     
+            'pagecache',   // Web Page Caching
+            'performance', // Performance Metrics
+            'toolbar',     // Debug Toolbar
         ],
     ];
 

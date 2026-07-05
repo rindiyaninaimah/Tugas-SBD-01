@@ -2,26 +2,30 @@
 
 namespace App\Controllers;
 
-use App\Models\ProductModel; // Pastikan kamu sudah buat ProductModel
+use App\Models\ProductModel; 
 
 class Home extends BaseController
 {
     protected $productModel;
-
-    public function __construct()
+    function __construct(){
+    helper(['number', 'form']);
+    $this->productModel = new ProductModel();
+}
+    public function index(): string
     {
-        // Panggil model product
-        $this->productModel = new ProductModel();
+        $products = $this->productModel->findAll();
+        $data['products'] = $products;
+
+        return view('v_home', $data);
     }
 
-    public function index()
+    //Method Profil
+    public function profil()
     {
-        $data = [
-            'title'   => 'Home - Toko',
-            'product' => $this->productModel->findAll(), // Ambil semua data produk dari db_ci4
-            'isi'     => 'v_home' // File view utama kamu
-        ];
-        
-        return view('layout/v_wrapper', $data); // Sesuaikan dengan template layoutingmu
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+
+        return view('v_profil');
     }
 }

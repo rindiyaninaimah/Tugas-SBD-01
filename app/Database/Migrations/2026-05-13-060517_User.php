@@ -54,6 +54,6 @@ class User extends Migration
 
     public function down()
     {
-        $this->forge->dropTable('user');
+        $this->forge->dropTable('user', true);
     }
 }

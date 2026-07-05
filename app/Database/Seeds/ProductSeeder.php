@@ -8,30 +8,33 @@ class ProductSeeder extends Seeder
 {
     public function run()
     {
-        // Data disesuaikan 100% dengan kolom database 'db_ci4' milikmu
+        // membuat data
         $data = [
             [
-                'nama_produk' => 'ASUS TUF A15 FA506NF',
-                'harga'       => 10899000,
-                'stok'        => 5,
-                'deskripsi'   => 'Laptop gaming gahar cocok buat ngerjain PWL biar ga nangis.',
+                'nama' => 'ASUS TUF A15 FA506NF',
+                'harga'  => 10899000,
+                'jumlah' => 5,
+                'foto' => 'asus_tuf_a15.jpg',
+                'created_at' => date("Y-m-d H:i:s"),
             ],
             [
-                'nama_produk' => 'Asus Vivobook 14 A1404ZA',
-                'harga'       => 6899000,
-                'stok'        => 7,
-                'deskripsi'   => 'Laptop stylish, enteng, cocok buat kuliah Informatika.',
+                'nama' => 'Asus Vivobook 14 A1404ZA',
+                'harga'  => 6899000,
+                'jumlah' => 7,
+                'foto' => 'asus_vivobook_14.jpg',
+                'created_at' => date("Y-m-d H:i:s"),
             ],
             [
-                'nama_produk' => 'Lenovo IdeaPad Slim 3-14IAU7',
-                'harga'       => 6299000,
-                'stok'        => 5,
-                'deskripsi'   => 'Laptop multimedia standar yang ramah di kantong mahasiswa.',
+                'nama' => 'Lenovo IdeaPad Slim 3-14IAU7',
+                'harga'  => 6299000,
+                'jumlah' => 5,
+                'foto' => 'lenovo_idepad_slim_3.jpg',
+                'created_at' => date("Y-m-d H:i:s"),
             ]
         ];
 
         foreach ($data as $item) {
-            // insert data ke tabel product
+            // insert semua data ke tabel
             $this->db->table('product')->insert($item);
         }
     }

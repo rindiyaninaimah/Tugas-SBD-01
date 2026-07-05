@@ -16,31 +16,31 @@ class AddDeletedAtToTables extends Migration
             ]
         ];
 
-        // user
+        // users
         $this->forge->addColumn('user', $fields);
 
-        // product
+        // products
         $this->forge->addColumn('product', $fields);
 
-        // transaction
+        // transactions
         $this->forge->addColumn('transaction', $fields);
 
-        // transaction_detail
+        // transaction_details
         $this->forge->addColumn('transaction_detail', $fields);
     }
 
     public function down()
     {
-        // user
+        // users
         $this->forge->dropColumn('user', 'deleted_at');
 
-        // product
+        // products
         $this->forge->dropColumn('product', 'deleted_at');
 
-        // transaction
+        // transactions
         $this->forge->dropColumn('transaction', 'deleted_at');
 
-        // transaction_detail
+        // transaction_details
         $this->forge->dropColumn('transaction_detail', 'deleted_at');
     }
 }

@@ -54,6 +54,6 @@ class TransactionDetail extends Migration
 
     public function down()
     {
-        $this->forge->dropTable('transaction_detail');
+        $this->forge->dropTable('transaction_detail', true);
     }
 }

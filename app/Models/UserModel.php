@@ -6,12 +6,13 @@ use CodeIgniter\Model;
 
 class UserModel extends Model
 {
-    protected $table            = 'user'; 
+    protected $table            = 'user'; //disesuaikan
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
+    protected $useSoftDeletes   = false; //disesuaikan
     protected $protectFields    = true;
-    protected $allowedFields    = ['username','email','password','role']; 
+    protected $allowedFields    = ['username','email','password','role']; //disesuaikan
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
@@ -19,12 +20,8 @@ class UserModel extends Model
     protected array $casts = [];
     protected array $castHandlers = [];
 
-    // ==========================================================
-    // SEPAKAT MATIKAN SOFT DELETES & TIMESTAMPS BIAR GAK ERROR NYARI KOLOM
-    // ==========================================================
-    protected $useSoftDeletes   = false; // Diubah jadi false
-    protected $useTimestamps    = false; // Diubah jadi false
-    
+    // Dates
+    protected $useTimestamps = true; //disesuaikan
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
@@ -33,7 +30,7 @@ class UserModel extends Model
     // Validation
     protected $validationRules      = [];
     protected $validationMessages   = [];
-    protected $skipValidation       = true; 
+    protected $skipValidation       = true; //disesuaikan
     protected $cleanValidationRules = true;
 
     // Callbacks
